@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Cadence — Keystroke Authenticator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">⌁</div>
+        <div><h1>Cadence</h1><div class="subbrand">Keystroke dynamics lab</div></div>
+      </div>
+      <div class="local-tag">Local profile · Browser only</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Behavioral verification demo</div>
+      <h2>Your rhythm is your second key.</h2>
+      <p>Enroll a passphrase with its natural timing pattern, then verify both the phrase and the cadence. Your timing profile stays in this browser's local storage.</p>
+    </section>
+
+    <section class="panel" aria-label="Keystroke authenticator">
+      <div class="modebar" role="tablist" aria-label="Authenticator mode">
+        <button class="mode" id="enrollTab" role="tab" aria-selected="true" aria-controls="enrollPanel">01 · Enroll</button>
+        <button class="mode" id="verifyTab" role="tab" aria-selected="false" aria-controls="verifyPanel">02 · Verify</button>
+      </div>
+
+      <section id="enrollPanel" role="tabpanel" aria-labelledby="enrollTab">
+        <div class="section-head"><h3>Build your typing profile</h3><span class="step" id="enrollStep">Attempt 1 of 3</span></div>
+        <label for="enrollInput">Type your passphrase</label>
+        <div class="pass-wrap">
+          <input id="enrollInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a memorable phrase" />
+          <span class="input-state" id="enrollIcon" aria-hidden="true">⌨</span>
+        </div>
+        <p class="hint">Type naturally. Use at least 4 characters. Each successful entry records the interval between consecutive key presses.</p>
+        <div class="progress" aria-label="Enrollment progress">
+          <span class="dot" id="dot0"></span><span class="dot" id="dot1"></span><span class="dot" id="dot2"></span>
+        </div>
+        <div class="actions">
+          <button class="primary" id="recordBtn" disabled>Record attempt</button>
+          <button class="secondary" id="clearEnrollBtn" type="button">Clear field</button>
+          <span class="status" id="enrollStatus" aria-live="polite">Waiting for your first phrase.</span>
+        </div>
+      </section>
+
+      <section id="verifyPanel" role="tabpanel" aria-labelledby="verifyTab" class="hidden">
+        <div class="section-head"><h3>Verify your cadence</h3><span class="step" id="profileState">No profile found</span></div>
+        <label for="verifyInput">Re-enter your passphrase</label>
+        <div class="pass-wrap">
+          <input id="verifyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type to compare your rhythm" disabled />
+          <span class="input-state" id="verifyIcon" aria-hidden="true">⌨</span>
+        </div>
+        <p class="hint">The check runs when you submit. The phrase must match exactly, and its timing must fall within the selected tolerance.</p>
+        <div class="actions">
+          <button class="primary" id="verifyBtn" disabled>Verify identity</button>
+          <button class="secondary" id="clearVerifyBtn" type="button">Clear field</button>
+          <span class="status" id="verifyStatus" aria-live="polite">Enroll a profile to enable verification.</span>
+        </div>
+        <div class="tolerance">
+          <div class="tolerance-line"><label for="tolerance" style="margin:0">Timing tolerance</label><span class="range-value" id="toleranceValue">25%</span></div>
+          <input id="tolerance" type="range" min="5" max="80" step="1" value="25" />
+          <p class="hint" style="margin-bottom:0">Higher tolerance is more forgiving. Lower tolerance is stricter.</p>
+        </div>
+      </section>
+
+      <div class="cadence">
+        <div class="cadence-top">
+          <h3>Live cadence</h3>
+          <div class="legend"><span><i class="key expected"></i>Expected</span><span><i class="key actual"></i>Actual</span></div>
+        </div>
+        <div class="bars" id="bars" style="--count:12" aria-label="Expected and actual inter-key timing bars"></div>
+        <div class="cadence-note" id="cadenceNote">Bars appear as you type. Each pair represents one inter-key interval.</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><small>Keystrokes</small><strong id="keyCount">0</strong></div>
+        <div class="metric"><small>Intervals</small><strong id="intervalCount">0</strong></div>
+        <div class="metric"><small>Mean interval</small><strong id="meanInterval">—</strong></div>
+      </div>
+      <p class="foot">Prototype note: this is a learning demo, not production-grade authentication. Browser localStorage is not a secure credential vault, and timing can vary with device, keyboard, focus, and system load. Do not use a real or reused password.</p>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
